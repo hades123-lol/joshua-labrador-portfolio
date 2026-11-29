@@ -12,7 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="about.css">
   <script src="index.js" defer></script>
+  <script src="about.js" defer></script>
   <script src="mobile.js" defer></script>
 </head>
 <body>
@@ -56,6 +58,7 @@
 <div class="bar"></div><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="m-fx" aria-hidden="true"></canvas>
 <div id="m-toast" role="status"></div>
+<div id="m-wipe" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="m-boot" aria-hidden="true"><pre><span>&gt; boot hades.sys</span><span>&gt; mount html css js react ... ok</span><span>&gt; load node mysql python java ... ok</span><span>&gt; access granted_</span></pre></div>
 
 <header class="m-head">
@@ -78,30 +81,121 @@
   <div class="acts rv"><a class="btn solid" href="#m-stuff">See my work →</a><a class="btn" href="#m-contact">Contact ↗</a></div>
   <div class="soc-row rv" id="m-soc"></div>
   <div class="mq-wrap rv" id="m-mq" aria-hidden="true"></div>
+  <div class="ab-tease">
+    <h2 class="ah" data-a><span class="sc">About</span> <span class="bd">Me</span></h2>
+    <p class="ab-words" id="ab-words">I’m a 17-year-old student and web developer at the start of my journey. I learn by building real things.</p>
+    <a class="ab-more" href="#m-about" data-a><span>See more</span></a>
+  </div>
 </section>
 
-<section id="m-about">
-  <p class="mono kicker rv">01 / About</p>
-  <h2 class="rv">Beginner, <em>not careless.</em></h2>
-  <p class="lead rv">I’m Joshua, a 17-year-old Senior High School student at ACLC Antipolo, and a web developer at the start of my journey. I learn by building real things, and this site is one of them.</p>
-  <h3 class="sub rv">Education</h3>
-  <div class="edu rim rv"><i>ACLC</i><div><b>ACLC Antipolo</b><small>Senior High School</small><em class="mono">current</em></div></div>
-  <div class="stats rv"><div class="rim"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><b data-n="13" id="m-count">0</b><small>Tools &amp; languages</small><span>In my stack</span></div><div class="rim"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><b data-n="4">0</b><small>Services</small><span>What I can take on</span></div><div class="rim"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><b data-n="17">0</b><small>Years old</small><span>Based in Antipolo, Rizal</span></div></div>
-  <div class="code rv"><div class="tbar mono"><i></i><i></i><i></i><span>joshua.js</span></div><pre><span class="c">// beginner, not careless</span>
-<span class="k">const</span> joshua = {
-  role: <span class="s">"Front-end Builder"</span>,
-  age: <span class="s">17</span>,
-  school: <span class="s">"ACLC Antipolo"</span>,
-  stack: [<span class="s">"HTML"</span>,<span class="s">"CSS"</span>,<span class="s">"JS"</span>,<span class="s">"React"</span>,<span class="s">"Next.js"</span>],
-  backEnd: [<span class="s">"Node.js"</span>,<span class="s">"MySQL"</span>],
-  tools: [<span class="s">"Git"</span>,<span class="s">"VS Code"</span>,<span class="s">"NetBeans"</span>],
-  status: <span class="s">"Open for small projects"</span>,
-};<i class="cur"></i></pre></div>
-  <ul class="prom rv">
-    <li><span class="pi">?</span><div><b>I ask when I’m unsure</b><small>No guessing on your project.</small></div></li>
-    <li><span class="pi">✓</span><div><b>I finish what I start</b><small>Small or not, it gets done.</small></div></li>
-    <li><span class="pi">↻</span><div><b>I keep you updated</b><small>You’ll know where things stand.</small></div></li>
-  </ul>
+<section id="m-about" aria-label="About me">
+  <div class="ab-track ab-hero" id="ab-hero">
+    <div class="ab-pin">
+      <div class="ab-card">
+        <div class="ab-lite" aria-hidden="true"></div>
+        <p class="ab-name" aria-hidden="true"><i style="--i:0">J</i><i style="--i:1">O</i><i style="--i:2">S</i><i style="--i:3">H</i><i style="--i:4">U</i><i style="--i:5">A</i></p>
+        <div class="ab-shift"><img src="img/me-cut.png" loading="lazy" alt="Joshua as a LEGO minifigure with short dark hair" width="664" height="699"></div>
+        <div class="ab-shade" aria-hidden="true"></div>
+        <div class="ab-intro">
+          <h2 class="ab-title"><span class="sc">A little more</span> <span class="bd">About me</span></h2>
+          <p class="ab-disc">Discover my world</p>
+          <button class="ab-down" type="button" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+        </div>
+        <p class="ab-sign" aria-hidden="true">Joshua</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ab-track ab-who" id="ab-who">
+    <div class="ab-pin">
+      <h2 class="ab-wr" aria-label="Who am I?">
+        <span class="wr wr1" aria-hidden="true"><i>Who</i> <b>am I?</b></span>
+        <span class="wr wr3" aria-hidden="true"><i>Who</i> <b>am I?</b></span>
+        <span class="wr wr2" aria-hidden="true"><i>Who</i> <b>am I?</b></span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="ab-block ab-me">
+    <p class="ab-label" data-a>Front-end builder · Antipolo, Rizal</p>
+    <h3 class="ab-hey" data-a>Hey, I’m Joshua.</h3>
+    <p class="ab-p" data-a>I’m a 17-year-old Senior High School student at ACLC Antipolo, and a web developer at the start of my journey. I learn by building real things, and this site is one of them.</p>
+    <p class="ab-p" data-a>Beginner, not careless. I build with HTML, CSS, JavaScript and React, I also code in Python and Java, and I’m open to small projects.</p>
+    <div class="ab-acts" data-a><a class="ab-pill" href="#m-stuff">See my work <svg class="ab-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="ab-talk" href="#m-contact">Let’s talk <svg class="ab-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    <div class="ab-socs" data-a><a href="https://github.com/hades123-lol" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg></a><a href="https://www.linkedin.com/in/joshua-labrador-64097543b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg></a><a href="https://www.facebook.com/share/1A2Desopjm/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://www.instagram.com/wtdhkt?dmpr=OGRraW1rNzl6bDl2" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg></a></div>
+    <figure class="ab-photo" data-a><img src="img/me-bw.jpg" loading="lazy" alt="Portrait of Joshua’s LEGO minifigure" width="736" height="736"><figcaption><b>Joshua Labrador</b><span>Antipolo, Rizal</span></figcaption></figure>
+    <div class="stats ab-stats" data-a><div><b data-n="13" id="m-count">0</b><small>Tools &amp; languages</small></div><div><b data-n="4">0</b><small>Services I offer</small></div><div><b data-n="17">0</b><small>Years old</small></div></div>
+    <div class="ab-mq" id="ab-mq" data-a aria-hidden="true"></div>
+  </div>
+
+  <div class="ab-block ab-way">
+    <h2 class="ah" data-a><span class="sc">My</span> <span class="bd">Approach</span></h2>
+    <ol class="ab-phases">
+      <li data-a><span>Phase 1</span><h3>Understand</h3><p><b>I ask when I’m unsure.</b> No guessing on your project.</p></li>
+      <li data-a><span>Phase 2</span><h3>Build</h3><p><b>I keep you updated.</b> You’ll know where things stand.</p></li>
+      <li data-a><span>Phase 3</span><h3>Ship</h3><p><b>I finish what I start.</b> Small or not, it gets done.</p></li>
+    </ol>
+  </div>
+
+  <div class="ab-block ab-journey">
+    <h2 class="ah" data-a><span class="sc">The journey</span> <span class="bd">So far</span></h2>
+    <div class="ab-line" id="ab-line"><i class="fill" aria-hidden="true"></i>
+      <h3 class="ab-cat" data-a><svg class="ab-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Education</h3>
+      <article data-a><span class="when">Current</span><h4>Senior High School</h4><p class="where">ACLC Antipolo</p><p>Studying while learning web development.</p></article>
+      <h3 class="ab-cat" data-a><svg class="ab-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Web development</h3>
+      <article data-a><span class="when">Now</span><h4>Learning by building</h4><p class="where">HTML · CSS · JavaScript · React</p><p>I learn by building real things, and this site is one of them.</p></article>
+      <article data-a><span class="when">Next</span><h4>Small projects</h4><p class="where">Open for work</p><p>Landing pages, personal sites, and website fixes.</p></article>
+    </div>
+  </div>
+
+  <div class="ab-do">
+    <h2 class="ah" data-a><span class="sc">What</span> <span class="bd">I do</span></h2>
+    <div class="ab-stack">
+      <article class="ab-svc"><div class="in">
+        <span class="no">01</span>
+        <h3><span class="bd">Landing</span> <span class="sc">pages</span></h3>
+        <ul><li>One-page sites for an event, a product, or a small business.</li><li>Clean, fast, and good on phones.</li></ul>
+        <div class="ics"><span><svg class="lg" role="img" aria-label="html"><use href="#i-html"/></svg></span><span><svg class="lg" role="img" aria-label="css"><use href="#i-css"/></svg></span><span><svg class="lg" role="img" aria-label="js"><use href="#i-js"/></svg></span></div>
+      </div></article>
+      <article class="ab-svc"><div class="in">
+        <span class="no">02</span>
+        <h3><span class="bd">Personal</span> <span class="sc">sites</span></h3>
+        <ul><li>Portfolios and personal pages.</li><li>Shows who you are and what you’ve done.</li></ul>
+        <div class="ics"><span><svg class="lg" role="img" aria-label="html"><use href="#i-html"/></svg></span><span><svg class="lg" role="img" aria-label="css"><use href="#i-css"/></svg></span><span><svg class="lg" role="img" aria-label="js"><use href="#i-js"/></svg></span></div>
+      </div></article>
+      <article class="ab-svc"><div class="in">
+        <span class="no">03</span>
+        <h3><span class="bd">Fixes</span> <span class="sc">&amp; tweaks</span></h3>
+        <ul><li>Layout bugs and mobile problems.</li><li>Small changes to a site you already have.</li></ul>
+        <div class="ics"><span><svg class="lg" role="img" aria-label="html"><use href="#i-html"/></svg></span><span><svg class="lg" role="img" aria-label="css"><use href="#i-css"/></svg></span><span><svg class="lg" role="img" aria-label="js"><use href="#i-js"/></svg></span></div>
+      </div></article>
+      <article class="ab-svc"><div class="in">
+        <span class="no">04</span>
+        <h3><span class="bd">Design</span> <span class="sc">to code</span></h3>
+        <ul><li>You have a mockup or a sketch.</li><li>I’ll build it as a working page.</li></ul>
+        <div class="ics"><span><svg class="lg" role="img" aria-label="html"><use href="#i-html"/></svg></span><span><svg class="lg" role="img" aria-label="css"><use href="#i-css"/></svg></span><span><svg class="lg" role="img" aria-label="js"><use href="#i-js"/></svg></span><span><svg class="lg" role="img" aria-label="react"><use href="#i-react"/></svg></span></div>
+      </div></article>
+    </div>
+  </div>
+
+  <div class="ab-block ab-box">
+    <h2 class="ah" data-a><span class="sc">My creative</span> <span class="bd">Toolbox</span></h2>
+    <p class="ab-sub" data-a>The tools I use to turn ideas into pages.</p>
+    <div class="ab-pills" role="group" aria-label="Highlight tools" data-a><button type="button" data-g="front" aria-pressed="true">Front-end</button><button type="button" data-g="back" aria-pressed="false">Back-end</button><button type="button" data-g="lang" aria-pressed="false">Languages</button><button type="button" data-g="tool" aria-pressed="false">Tools</button></div>
+    <div class="ab-pit" id="ab-pit"></div>
+    <p class="ab-hint" data-a>drag or flick the logos</p>
+  </div>
+
+  <div class="ab-block ab-next">
+    <h2 class="ah" data-a><span class="sc">The next</span> <span class="bd">Chapter?</span></h2>
+    <p class="ab-sub" data-a>Have a small project? Tell me about it.</p>
+    <a class="ab-pill" href="#m-contact" data-a>Let’s talk <svg class="ab-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <svg class="ab-curve" viewBox="0 0 400 130" aria-hidden="true"><path id="ab-arc" d="M-90 118Q200 -22 490 118" fill="none"/><text><textPath href="#ab-arc" id="ab-tp"></textPath></text></svg>
+    <p class="ab-claim" data-a>Let’s <mark>build</mark><br><em>something good</em> together</p>
+    <p class="ab-label" data-a>Get in touch</p>
+    <a class="ab-email" data-a href="mailto:joshualabrador768@gmail.com?subject=Project%20inquiry">joshualabrador768@gmail.com</a>
+    <div class="ab-big" data-a aria-hidden="true"><svg viewBox="0 0 400 50"><text x="200" y="62" text-anchor="middle" textLength="392" lengthAdjust="spacingAndGlyphs">LABRADOR</text></svg></div>
+  </div>
 </section>
 
 <section id="m-stuff">

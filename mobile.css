@@ -238,29 +238,6 @@
     font: 500 clamp(36px, 11vw, 52px)/1.04 var(--sans);
     letter-spacing: -0.05em;
   }
-  #m .code {
-    margin-top: 22px;
-    overflow: hidden;
-    border-radius: 20px;
-    background: #121316;
-    color: #e8e8ea;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-  #m .code pre {
-    margin: 0;
-    padding: 16px 18px 20px;
-    overflow-x: auto;
-    font: 400 12.5px/1.8 var(--monof);
-  }
-  #m .code .k {
-    color: rgb(var(--a));
-  }
-  #m .code .s {
-    color: #ffd2bf;
-  }
-  #m .code .c {
-    color: #6b6f77;
-  }
   #m .tbar {
     display: flex;
     align-items: center;
@@ -281,28 +258,6 @@
   }
   #m .tbar span {
     margin-left: 8px;
-  }
-  #m .prom {
-    list-style: none;
-    margin: 14px 0 0;
-    padding: 0;
-    display: grid;
-    gap: 10px;
-  }
-  #m .prom li {
-    display: grid;
-    grid-template-columns: 44px 1fr;
-    gap: 14px;
-    align-items: center;
-    padding: 14px 16px;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: var(--bg2);
-  }
-  #m .prom small {
-    display: block;
-    color: var(--mid);
-    font-size: 14.5px;
   }
   #m .pi {
     width: 44px;
@@ -827,24 +782,8 @@
     height: 22px;
   }
   #m .item,
-  #m .prom li {
-    position: relative;
-  }
   #m .item::before,
-  #m .prom li::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.35s;
-    background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--a), 0.22), transparent 70%);
-  }
   #m .item:active::before,
-  #m .prom li:active::before {
-    opacity: 1;
-  }
   #m .vw {
     display: block;
     margin-top: 12px;
@@ -1322,102 +1261,6 @@
   }
   #m #m-toast {
     bottom: calc(90px + env(safe-area-inset-bottom));
-  }
-
-  /* about */
-  #m .sub {
-    margin: 30px 0 12px;
-    font: 600 21px var(--sans);
-    letter-spacing: -0.03em;
-  }
-  #m .edu {
-    display: grid;
-    grid-template-columns: 58px 1fr;
-    gap: 16px;
-    align-items: center;
-    padding: 18px;
-    border-radius: 22px;
-    border: 1px solid var(--line);
-    background: var(--glass);
-  }
-  #m .edu > i {
-    width: 58px;
-    height: 58px;
-    display: grid;
-    place-items: center;
-    border-radius: 18px;
-    background: linear-gradient(150deg, rgb(var(--a)), rgba(var(--a), 0.6));
-    color: var(--on);
-    font:
-      400 17px Anton,
-      Impact,
-      sans-serif;
-    letter-spacing: 0.04em;
-  }
-  #m .edu b,
-  #m .edu small {
-    display: block;
-  }
-  #m .edu small {
-    color: var(--mid);
-    font-size: 14px;
-  }
-  #m .edu em {
-    display: block;
-    margin-top: 3px;
-    font: 500 11px var(--monof);
-    color: rgb(var(--a));
-  }
-  #m .stats {
-    display: grid;
-    gap: 12px;
-    margin-top: 22px;
-  }
-  #m .stats > div {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "ic num" "lb lb" "sb sb";
-    align-items: center;
-    row-gap: 2px;
-    padding: 18px 20px;
-    border-radius: 22px;
-    border: 1px solid var(--line);
-    background: linear-gradient(150deg, rgba(var(--a), 0.07), transparent 55%), var(--glass);
-  }
-  #m .stats .sic {
-    grid-area: ic;
-    width: 46px;
-    height: 46px;
-    padding: 11px;
-    border-radius: 14px;
-    background: rgba(var(--a), 0.13);
-    fill: none;
-    stroke: rgb(var(--a));
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  #m .stats b {
-    grid-area: num;
-    font: 600 42px/1 var(--sans);
-    letter-spacing: -0.05em;
-    font-variant-numeric: tabular-nums;
-  }
-  #m .stats small {
-    grid-area: lb;
-    margin-top: 18px;
-    font: 600 11.5px var(--sans);
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-  }
-  #m .stats span {
-    grid-area: sb;
-    color: var(--mid);
-    font-size: 14px;
-  }
-  #m .code pre {
-    white-space: pre-wrap;
   }
 
   /* stack tiles */

@@ -71,7 +71,8 @@
       }), { threshold: 0.6 });
       $$(".stats>div").forEach((d) => so.observe(d));
     }
-    const spot = (e) => { const t = e.target.closest(".item,.tile,.prom li,.stats>div"); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty("--mx", e.clientX - r.left + "px"); t.style.setProperty("--my", e.clientY - r.top + "px"); };
+    if (window.About) About.init({ M, rm, STACK, logo, buzz });
+    const spot = (e) => { const t = e.target.closest(".item,.tile"); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty("--mx", e.clientX - r.left + "px"); t.style.setProperty("--my", e.clientY - r.top + "px"); };
     M.addEventListener("pointerdown", spot); M.addEventListener("pointermove", spot);
 
     /* ---------- theme ---------- */
@@ -95,10 +96,19 @@
     const topOf = (el) => clamp(el.id === "m-home" ? 0 : el.getBoundingClientRect().top + scrollY, 0, R.scrollHeight - innerHeight);
     const jump = (y) => scrollTo({ top: y, behavior: "instant" });
     const stop = () => { cancelAnimationFrame(moving); moving = 0; };
-    function goTo(id) {
+    // jumps that start or end in About (or are very long) get the panel wipe from about.js
+    const wipeTo = (el, k, always) => {
+      if (!window.About) return false;
+      const r = document.getElementById("m-about").getBoundingClientRect(), mid = innerHeight / 2, d = Math.abs(topOf(el) - scrollY);
+      const inAbout = r.top < mid && r.bottom > mid, touches = el.id === "m-about" || inAbout;
+      if (!(always || (touches && d > innerHeight * 0.6) || d > innerHeight * 2.5)) return false;
+      return About.wipe(() => { jump(topOf(el)); if (k > -1) mark(k); });
+    };
+    function goTo(id, always) {
       const el = document.getElementById(id); if (!el) return;
       stop(); const k = ids.indexOf(id); if (k > -1) mark(k);
       if (rm) return jump(topOf(el));
+      if (wipeTo(el, k, always)) return;
       const from = scrollY, dur = clamp(Math.abs(topOf(el) - from) * 0.35, 380, 800); let t0;
       const f = (t) => {
         t0 ??= t; const p = Math.min(1, (t - t0) / dur), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
@@ -107,7 +117,12 @@
       };
       moving = requestAnimationFrame(f);
     }
-    M.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#m-"]'); if (!a) return; e.preventDefault(); buzz(8); goTo(a.getAttribute("href").slice(1)); });
+    M.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#m-"]'); if (!a) return; e.preventDefault(); buzz(8);
+      const id = a.getAttribute("href").slice(1);
+      if (!a.classList.contains("ab-more") || rm) return goTo(id);
+      stop(); a.classList.add("go"); setTimeout(() => { goTo(id, true); setTimeout(() => a.classList.remove("go"), 900); }, 260);
+    });
     ["touchstart", "wheel"].forEach((n) => addEventListener(n, (e) => { if (!e.target.closest || !e.target.closest('a[href^="#m-"]')) stop(); }, { passive: true }));
     const bar = $(".bar");
     const onScroll = () => {
@@ -232,7 +247,7 @@
     }
 
     /* ---------- tap ripple ---------- */
-    M.addEventListener("pointerdown", (e) => { if (e.target.closest("input,textarea,.id")) return; const r = document.createElement("i"); r.className = "rp"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; M.append(r); setTimeout(() => r.remove(), 650); });
+    M.addEventListener("pointerdown", (e) => { if (e.target.closest("input,textarea,.id,.ab-ball")) return; const r = document.createElement("i"); r.className = "rp"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; M.append(r); setTimeout(() => r.remove(), 650); });
     $("#m-copy").onclick = copy;
 
     /* =====================================================================
