@@ -5,6 +5,7 @@ window.About = (() => {
   const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const out = (t) => 1 - Math.pow(1 - t, 3);
   let busy = false, pending = null, snap = () => {}, replay = () => {};
+  const refresh = () => snap(); // call after switching pages without the wipe
 
   /* ---------- panel wipe: cover from the left, swap the page, peel away ---------- */
   function wipe(swap) {
@@ -69,6 +70,7 @@ window.About = (() => {
       const r = root.getBoundingClientRect();
       if (!play) { // behind the panels: put everything back to its starting pose
         hero.classList.remove("live"); card.classList.remove("sig");
+        svcs.forEach((c) => c.classList.remove("on"));
         reveals.forEach((el) => el.classList.remove("on"));
         reveals.forEach((el) => { if (!clipped.includes(el)) { shown.unobserve(el); } });
         return;
@@ -90,7 +92,7 @@ window.About = (() => {
     const line = $("#ab-line"), fill = $(".fill", line), svcs = $$(".ab-svc");
     const pinH = (t) => t.firstElementChild.offsetHeight;
     let safe = 0, rest = 0;
-    const measure = () => { safe = Math.max(0, parseFloat(getComputedStyle(intro).bottom) - 96) || 0; rest = parseFloat(getComputedStyle(shift).bottom) || 0; };
+    const measure = () => { if (!root.getClientRects().length) return; /* the other page is showing */ safe = Math.max(0, parseFloat(getComputedStyle(intro).bottom) - 36) || 0; rest = parseFloat(getComputedStyle(shift).bottom) || 0; };
 
     const scenes = [
       { el: words, at: (r) => (innerHeight * 0.9 - r.top) / (r.height + innerHeight * 0.2), draw(p) {
@@ -98,7 +100,7 @@ window.About = (() => {
         spans.forEach((s, i) => (s.style.opacity = (0.15 + 0.85 * clamp(lit - i)).toFixed(2)));
       } },
       { el: hero, pinned: true, at: (r) => -r.top / Math.max(1, r.height - pinH(hero)), draw(p) {
-        const f = inOut(clamp(p / 0.28)), b = inOut(clamp(p / 0.55)), foot = 92 + safe;
+        const f = inOut(clamp(p / 0.28)), b = inOut(clamp(p / 0.55)), foot = 26 + safe;
         name.style.opacity = intro.style.opacity = (1 - f).toFixed(3);
         name.style.transform = `translateY(${-46 * f}px) scale(${1 - 0.06 * f})`;
         intro.style.transform = `translateY(${30 * f}px)`;
@@ -130,7 +132,7 @@ window.About = (() => {
       const ease = 1 - Math.exp(-dt / 75);
       let more = false;
       for (const s of scenes) {
-        if (still && s.pinned) continue;
+        if ((still && s.pinned) || !s.el.getClientRects().length) continue;
         const r = s.el.getBoundingClientRect(), t = clamp(s.at(r));
         const far = r.bottom < -innerHeight * 0.5 || r.top > innerHeight * 1.5;
         let v = force || far || rm || s.v === undefined ? t : s.v + (t - s.v) * ease;
@@ -141,15 +143,15 @@ window.About = (() => {
       if (more) raf = requestAnimationFrame(tick); else last = 0;
     }
     function kick() { raf || (raf = requestAnimationFrame(tick)); }
-    snap = () => { force = true; cancelAnimationFrame(raf); raf = 0; last = 0; tick(performance.now()); lookAt(); };
+    snap = () => { setStill(); measure(); force = true; cancelAnimationFrame(raf); raf = 0; last = 0; tick(performance.now()); lookAt(); };
     const pin = hero.firstElementChild, stack = $(".ab-stack");
     const under = (el, y) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
     const lookAt = () => {
       clipped.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.85 && r.bottom > 0) { if (!busy) el.classList.add("on"); } else if (r.top > innerHeight) el.classList.remove("on"); });
-      // in the light theme the header and dock turn white while a dark picture is behind them
+      // in the light theme the header turns white while a dark picture is behind them
       const p = still ? 0 : clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - pinH(hero)));
       const dark = (y) => (p < 0.3 && under(pin, y)) || under(stack, y);
-      M.classList.toggle("ab-darktop", dark(44)); M.classList.toggle("ab-darkbot", dark(innerHeight - 42));
+      M.classList.toggle("ab-darktop", dark(44));
     };
     addEventListener("scroll", () => { kick(); lookAt(); }, { passive: true });
     const redo = () => {
@@ -197,6 +199,7 @@ window.About = (() => {
       const el = document.createElement("div"); el.className = "ab-ball"; el.setAttribute("role", "img"); el.setAttribute("aria-label", s[0]); el.title = s[0]; el.innerHTML = logo(s[2]); box.append(el);
       return { el, g: GROUP[s[2]], x: 0, y: 0, vx: 0, vy: 0, sel: false, held: false, inside: false };
     });
+    const passing = new Set(); // pairs that are sliding past each other
     let W = 0, H = 0, R = 28, started = false, seen = false, raf = 0, calm = 0, last = 0;
     const pick = (g, kickUp) => {
       pills.forEach((p) => p.setAttribute("aria-pressed", p.dataset.g === g));
@@ -210,9 +213,11 @@ window.About = (() => {
       return true;
     }
     function step(dt) {
+      // picked balls wait until every ball has dropped in, so a floating one cannot block the others
+      const full = balls.every((b) => b.inside);
       for (const b of balls) {
         if (b.held) { b.px = b.x; b.py = b.y; continue; }
-        b.vy += (b.sel && b.inside ? -2300 : 1700) * dt; // a picked ball floats once it has dropped in
+        b.vy += (b.sel && full ? -2300 : 1700) * dt;
         b.px = b.x; b.py = b.y; b.x += b.vx * dt; b.y += b.vy * dt;
       }
       for (let it = 0; it < 3; it++) {
@@ -220,7 +225,11 @@ window.About = (() => {
           const a = balls[i];
           for (let j = i + 1; j < balls.length; j++) {
             const b = balls[j]; let dx = b.x - a.x, dy = b.y - a.y; const min = 2 * R + 1.5, d2 = dx * dx + dy * dy;
-            if (d2 >= min * min) continue;
+            const key = i * balls.length + j;
+            if (d2 >= min * min) { passing.delete(key); continue; }
+            // a rising logo under a sinking one slips past it (until they are apart) instead of getting wedged
+            if (full && a.sel !== b.sel && (a.sel ? a.y - b.y : b.y - a.y) > R * 0.35) passing.add(key);
+            if (passing.has(key) && !a.held && !b.held) continue;
             const d = Math.sqrt(d2) || 0.01; if (d2 < 0.0001) dx = 0.01;
             // a floating ball shoves a resting one aside, so a picked logo never stays buried
             const push = ((min - d) / d) * 0.92, wa = a.held ? 0 : b.held ? 1 : a.sel === b.sel ? 0.5 : a.sel ? 0.15 : 0.85;
@@ -282,5 +291,5 @@ window.About = (() => {
     });
   }
 
-  return { init, wipe };
+  return { init, wipe, refresh };
 })();
