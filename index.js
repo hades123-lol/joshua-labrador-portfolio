@@ -277,6 +277,7 @@ if (mouse) {
   let w = 0, h = 0, raf = 0, lastGrid = 0, prev = 0, embers = [], sparks = [], custom = false;
   const full = () => box.classList.contains("full");
 
+  $("#alt-img").src = $("#me-img").src;
   // Optional: put your own picture named profile-hero.png beside index.html and the lens will show it
   const own = new Image();
   own.onload = () => { $("#alt-img").src = own.src; alt.classList.add("custom"); custom = true; };
