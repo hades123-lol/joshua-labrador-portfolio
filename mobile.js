@@ -39,8 +39,9 @@
       ["Fixes & tweaks", "Layout bugs, mobile issues, small changes", "03", "Layout bugs, mobile problems, or small changes to a site you already have."],
       ["Design to code", "From mockup or sketch to a working page", "04", "You have a mockup or a sketch. I’ll build it as a working page."],
     ];
-    const projects = typeof PROJECTS !== "undefined" ? PROJECTS : [];
-    const certs = typeof CERTS !== "undefined" ? CERTS : [];
+    // only real entries are listed here: a project needs an image or a live/source link, a certificate an image or a link
+    const projects = (typeof PROJECTS !== "undefined" ? PROJECTS : []).filter((p) => p.image || p.live || p.source);
+    const certs = (typeof CERTS !== "undefined" ? CERTS : []).filter((c) => c.image || c.link);
 
     /* ---------- boot ---------- */
     const boot = $("#m-boot"); setTimeout(() => boot.remove(), 1900); boot.onclick = () => (boot.style.animation = "m-out .3s forwards");
@@ -72,9 +73,6 @@
       $$(".stats>div").forEach((d) => so.observe(d));
     }
     if (window.About) About.init({ M, rm, STACK, logo, buzz });
-    const spot = (e) => { const t = e.target.closest(".item,.tile"); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty("--mx", e.clientX - r.left + "px"); t.style.setProperty("--my", e.clientY - r.top + "px"); };
-    M.addEventListener("pointerdown", spot); M.addEventListener("pointermove", spot);
-
     /* ---------- theme ---------- */
     const tb = $("#m-theme"), setTheme = (t) => { R.dataset.theme = t; try { localStorage.setItem("theme2", t); } catch {} };
     const flipTheme = () => {
@@ -87,15 +85,15 @@
     const hades = () => { const on = R.toggleAttribute("data-mh"); toast(on ? "🔥 hades mode on" : "hades mode off"); buzz([20, 30, 20]); return on; };
 
     /* ---------- navigation ----------
-       Two pages: the main page (Home, Work, Awards, Contact) and About Me.
-       "See more" or the About icon opens About. The logo at the top left goes back,
+       Two pages: the main page (Home, Projects, Awards, Contact) and About Me.
+       The About icon scrolls to the About Me section; only "See more" opens the About page. The logo at the top left goes back,
        and so does the phone's own back button.
        We scroll with our own animation and re-measure the target on every frame,
        so the page always stops on the section that was tapped. */
-    const ids = ["m-home", "m-about", "m-work", "m-awards", "m-contact"], dock = $("#m-dock"), dockLinks = $$("a", dock), logoBtn = $("#m-logo"), bar = $(".bar");
+    const ids = ["m-home", "m-intro", "m-work", "m-awards", "m-contact"], dock = $("#m-dock"), dockLinks = $$("a", dock), logoBtn = $("#m-logo"), bar = $(".bar");
     let moving = 0;
-    let at = 0, squish = 0;
-    const mark = (k) => { if (k !== at) { at = k; dock.classList.add("sliding"); clearTimeout(squish); squish = setTimeout(() => dock.classList.remove("sliding"), 230); } dock.style.setProperty("--k", k); dockLinks.forEach((a, j) => { a.classList.toggle("on", j === k); j === k ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"); }); };
+    let at = 0;
+    const mark = (k) => { at = k; dock.style.setProperty("--k", k); dockLinks.forEach((a, j) => { a.classList.toggle("on", j === k); j === k ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"); }); };
     const bottom = () => Math.max(0, R.scrollHeight - innerHeight);
     const topOf = (el) => clamp(el.id === "m-home" || el.id === "m-about" ? 0 : el.getBoundingClientRect().top + scrollY, 0, bottom());
     const jump = (y) => scrollTo({ top: y, behavior: "instant" });
@@ -158,20 +156,18 @@
     }
     M.addEventListener("click", (e) => {
       const a = e.target.closest('a[href^="#m-"]'); if (!a) return; e.preventDefault();
-      if (turning || a.classList.contains("go")) return;
+      if (turning) return;
       buzz(8);
-      const id = a.getAttribute("href").slice(1);
-      if (!a.classList.contains("ab-more") || rm) return goTo(id);
-      stop(); a.classList.add("go"); setTimeout(() => { goTo(id); setTimeout(() => a.classList.remove("go"), 900); }, 260);
+      goTo(a.getAttribute("href").slice(1));
     });
     ["touchstart", "wheel"].forEach((n) => addEventListener(n, (e) => { if (!e.target.closest || !e.target.closest('a[href^="#m-"]')) stop(); }, { passive: true }));
     function onScroll() {
-      bar.style.setProperty("--p", (scrollY / (bottom() || 1)).toFixed(3));
-      if (moving || turning) return;
-      if (onAbout) return mark(1);
-      let k = 0; ids.forEach((id, j) => { if (j !== 1 && document.getElementById(id).getBoundingClientRect().top <= innerHeight * 0.45) k = j; });
+      const done = (scrollY / (bottom() || 1)).toFixed(3); // read first, write after: less work per scroll
+      if (moving || turning) return bar.style.setProperty("--p", done);
+      if (onAbout) { bar.style.setProperty("--p", done); return mark(1); }
+      let k = 0; ids.forEach((id, j) => { if (document.getElementById(id).getBoundingClientRect().top <= innerHeight * 0.45) k = j; });
       if (scrollY >= bottom() - 4) k = ids.length - 1;
-      mark(k);
+      bar.style.setProperty("--p", done); mark(k);
     }
     addEventListener("scroll", onScroll, { passive: true });
     history.scrollRestoration = "manual"; // each page decides where it starts
@@ -195,13 +191,13 @@
 
     lanyard();
 
-    /* ---------- work and awards ---------- */
+    /* ---------- projects and awards ---------- */
     const preview = (p, aw) => p.image ? `<div class="pv img"><img src="${esc(p.image)}" alt="${esc(p.title)} preview"></div>`
       : `<div class="pv${aw ? " aw" : ""}">${aw ? "<i>★</i><b></b>" : '<span class="dots"><i></i><i></i><i></i></span><b></b><b></b><b></b>'}</div>`;
     const cards = (list, kind) => list.map((p, i) => `<article class="item rim rv" style="--i:${i}">${preview(p, kind === "cert")}<div class="r2"><span class="mono num">${String(i + 1).padStart(2, "0")}</span><span class="chip2 mono">${esc(p.status || p.type)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.issuer ? `${p.issuer} · ${p.date}` : p.desc)}</p><button class="more" data-kind="${kind}" data-i="${i}">Details →</button></article>`).join("");
     const work = $("#m-projects"), awards = $("#m-certs");
-    work.innerHTML = cards(projects, "project") + `<a class="btn rv" href="https://github.com/hades123-lol" target="_blank" rel="noopener noreferrer">Follow my GitHub ↗</a>`;
-    awards.innerHTML = cards(certs, "cert");
+    if (projects.length) work.innerHTML = cards(projects, "project") + `<a class="btn rv" href="https://github.com/hades123-lol" target="_blank" rel="noopener noreferrer">Follow my GitHub ↗</a>`;
+    if (certs.length) awards.innerHTML = cards(certs, "cert");
     $$(".panel > *").forEach((el) => rio.observe(el)); // each card fades in as you reach it
 
     /* ---------- detail page (the phone's back button also closes it) ---------- */
@@ -211,7 +207,7 @@
       const link = (u, t, solid) => u ? `<a class="btn${solid ? " solid" : ""}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t} ↗</a>` : "";
       function open(kind, i) {
         const cert = kind === "cert", p = (cert ? certs : projects)[i]; if (!p) return;
-        $("#pg-crumb").textContent = `${cert ? "Awards" : "Work"}  ›  ${p.title}`;
+        $("#pg-crumb").textContent = `${cert ? "Awards" : "Projects"}  ›  ${p.title}`;
         $("#pg-vis").innerHTML = preview(p, cert);
         $("#pg-title").textContent = p.title;
         $("#pg-desc").textContent = cert ? `${p.issuer} · ${p.date}. ${p.desc}` : p.desc;
@@ -247,7 +243,7 @@
     {
       const log = $("#m-log"), inp = $("#m-in"); let hist = [], hi = 0;
       const say = (h, c = "") => { const p = document.createElement("p"); p.className = c; p.innerHTML = h; log.append(p); log.scrollTop = log.scrollHeight; };
-      const C = { help: () => "about · skills · services · work · awards · contact · email · whoami · hades · theme · clear", about: () => "Joshua Labrador. SHS @ ACLC Antipolo. Beginner, not careless: I ask when unsure, finish what I start, and keep you updated.", skills: () => STACK.map((s) => s[0]).join("  "), services: () => SERV.map((s) => s[0]).join(" | "), work: () => (projects.some((p) => p.live || p.source) ? "tap the Work icon below to see them." : "no published projects yet. first ones coming soon."), awards: () => certs.length + " items listed", contact: () => MAIL, whoami: () => "hades123-lol → front-end builder", email: () => (copy(), "copied " + MAIL), theme: () => (flipTheme(), "theme switched"), hades: () => (hades() ? "🔥 hades mode on" : "hades mode off"), sudo: () => "nice try :)", clear: () => ((log.innerHTML = ""), null) };
+      const C = { help: () => "about · skills · services · projects · awards · contact · email · whoami · hades · theme · clear", about: () => "Joshua Labrador. SHS @ ACLC Antipolo. Beginner, not careless: I ask when unsure, finish what I start, and keep you updated.", skills: () => STACK.map((s) => s[0]).join("  "), services: () => SERV.map((s) => s[0]).join(" | "), projects: () => (projects.length ? "tap the Projects icon below to see them." : "no projects yet."), work: () => C.projects(), awards: () => (certs.length ? certs.length + " items listed" : "no awards yet."), contact: () => MAIL, whoami: () => "hades123-lol → front-end builder", email: () => (copy(), "copied " + MAIL), theme: () => (flipTheme(), "theme switched"), hades: () => (hades() ? "🔥 hades mode on" : "hades mode off"), sudo: () => "nice try :)", clear: () => ((log.innerHTML = ""), null) };
       const run = (c) => { c = c.trim().toLowerCase(); if (!c) return; hist.push(c); hi = hist.length; say(`<b>$</b> ${esc(c)}`, "c"); const k = c.split(" ")[0], f = Object.hasOwn(C, k) ? C[k] : null, r = f ? f() : `command not found: ${esc(c)}. try <b>help</b>`; if (r) say(r); buzz(5); };
       $("#m-cmd").onsubmit = (e) => { e.preventDefault(); run(inp.value); inp.value = ""; };
       inp.onkeydown = (e) => { if (e.key === "ArrowUp" && hist.length) inp.value = hist[(hi = Math.max(0, hi - 1))]; if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ""; } };
@@ -273,8 +269,6 @@
       new MutationObserver(() => requestAnimationFrame(paint)).observe(R, { attributes: true, attributeFilter: ["data-theme", "data-mh"] });
     }
 
-    /* ---------- tap ripple ---------- */
-    M.addEventListener("pointerdown", (e) => { if (e.target.closest("input,textarea,.id,.ab-ball")) return; const r = document.createElement("i"); r.className = "rp"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; M.append(r); setTimeout(() => r.remove(), 650); });
     $("#m-copy").onclick = copy;
 
     /* =====================================================================

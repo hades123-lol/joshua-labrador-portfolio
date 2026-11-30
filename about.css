@@ -28,11 +28,10 @@
 
   /* ---------- About is its own page; the logo at the top left goes back ---------- */
   #m.ab-pages:not(.ab-page) > #m-about,
-  #m.ab-page > #m-home, #m.ab-page > #m-work, #m.ab-page > #m-awards, #m.ab-page > #m-contact { display: none; }
+  #m.ab-page > #m-home, #m.ab-page > #m-intro, #m.ab-page > #m-work, #m.ab-page > #m-awards, #m.ab-page > #m-contact { display: none; }
   #m.ab-page > #m-dock { visibility: hidden; opacity: 0; pointer-events: none; }
   #m.ab-page > #m-toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
   #m .m-logo { grid-column: 1; grid-row: 1; display: flex; justify-content: center; align-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: scale 0.3s var(--sp), background-color 0.3s, color 0.3s; }
-  #m .m-logo:active { scale: 0.86; background-color: rgba(var(--a), 0.3); }
   #m .m-logo svg { flex: none; fill: none; stroke: currentColor; stroke-linecap: square; stroke-linejoin: miter; }
   #m .m-logo .mg { width: 22px; height: 16px; stroke-width: 2.5; transform: skewX(-8deg); transition: width 0.45s var(--sp), height 0.45s var(--sp); }
   #m .m-logo .bk { width: 0; height: 15px; margin-right: 0; opacity: 0; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; translate: 6px 0; transition: width 0.45s var(--sp), margin 0.45s var(--sp), opacity 0.3s, translate 0.45s var(--sp); }
@@ -58,14 +57,13 @@
   .js #m .ah[data-a].on .bd { opacity: 1; translate: 0 0; transition: opacity 0.6s 0.3s, translate 0.9s var(--out) 0.3s; }
 
   /* ---------- teaser at the end of Home ---------- */
-  #m .ab-tease { max-width: 520px; margin: 0 auto; padding: 96px 0 76px; text-align: center; }
+  #m #m-intro { padding: 0; }
+  #m .ab-tease { display: flex; flex-direction: column; justify-content: center; align-items: center; max-width: 520px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 84px 0 96px; text-align: center; }
   #m .ab-tease .ah .bd { text-transform: none; }
   #m .ab-words { max-width: 15.5em; margin: 0 auto; font: 800 clamp(23px, 7vw, 30px)/1.42 var(--mont); letter-spacing: -0.025em; color: var(--ink); }
   #m .ab-words span { opacity: 0.15; transition: opacity 0.22s linear; }
   #m .ab-more { display: inline-block; margin-top: 38px; padding: 0; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--bg); box-shadow: 4px 4px 0 var(--ink); color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
   #m .ab-more span { display: block; padding: 15px 36px; font: 600 12.5px var(--mont); letter-spacing: 0.04em; text-transform: uppercase; background: linear-gradient(var(--ink), var(--ink)) 0 100%/100% 0 no-repeat; transition: background-size 0.28s var(--io), color 0.28s; }
-  #m .ab-more:active, #m .ab-more.go { translate: 2px 2px; box-shadow: 2px 2px 0 var(--ink); }
-  #m .ab-more:active span, #m .ab-more.go span { background-size: 100% 100%; color: var(--bg); }
 
   #m #m-about { margin: 0 -20px; padding: 0; background: var(--bg); }
   #m .ab-block { max-width: 540px; margin: 0 auto; padding: 0 24px; }
@@ -123,12 +121,10 @@
   #m #m-about .ab-p { margin-top: 18px; font: 500 14.5px/1.95 var(--mont); color: var(--mid); }
   #m .ab-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; }
   #m .ab-pill { display: inline-flex; align-items: center; gap: 22px; padding: 16px 26px; border-radius: 99px; background: rgb(var(--a)); color: var(--on); font: 600 13px var(--mont); text-decoration: none; box-shadow: 0 14px 28px -14px rgba(var(--a), 0.9); }
-  #m .ab-pill:active { scale: 0.95; }
   #m .ab-ar { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   #m .ab-talk { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 600 12.5px var(--mont); text-decoration: none; }
   #m .ab-socs { display: flex; gap: 12px; margin-top: 28px; }
   #m .ab-socs a { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--bg); }
-  #m .ab-socs a:active { scale: 0.88; }
   #m .ab-socs svg { width: 20px; height: 20px; }
   #m #m-about .ab-photo { position: relative; margin-top: 54px; overflow: hidden; border-radius: 22px; background: #77777c; aspect-ratio: 4 / 5; box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.55); }
   #m .ab-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -215,7 +211,6 @@
   #m .ab-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 22px; }
   #m .ab-pills button { padding: 11px 12.5px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--mid); font: 600 10.5px var(--mont); cursor: pointer; transition: background 0.35s, color 0.35s, border-color 0.35s, scale 0.2s; }
   #m .ab-pills button[aria-pressed="true"] { border-color: rgb(var(--a)); background: rgb(var(--a)); color: var(--on); }
-  #m .ab-pills button:active { scale: 0.93; }
   #m .ab-pit { position: relative; height: 350px; height: clamp(280px, 56svh, 350px); overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--glass); }
   #m .ab-ball { position: absolute; left: 0; top: 0; display: grid; place-items: center; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 50%; background: #fff; color: #15161a; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.55); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; transition: box-shadow 0.35s, opacity 0.35s; will-change: transform; }
   #m .ab-ball .lg { width: 54%; height: 54%; pointer-events: none; }
@@ -235,7 +230,6 @@
   #m .ab-foot { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); text-align: left; }
   #m .ab-foot nav { display: flex; gap: 6px; margin-left: -8px; }
   #m .ab-foot a { padding: 10px 8px; color: var(--ink); font: 600 12px var(--mont); text-decoration: none; }
-  #m .ab-foot a:active { color: rgb(var(--a)); }
   #m #m-about .ab-foot p { margin-top: 8px; font: 500 10.5px var(--mont); color: var(--mid); }
   #m #m-about .ab-next { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   #m .ab-big { margin: 30px -24px 0; }

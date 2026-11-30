@@ -471,7 +471,8 @@ $("#d-copy").addEventListener("click", async () => {
 /* ---------- Work: tap the card tray on touch screens ---------- */
 /* ---------- Projects: edit this list. Click a card to view it. ----------
    Para magdagdag ng totoong project: palitan ang title, status ("Live"), desc, tags,
-   at lagyan ng live / source links at image (hal. "images/one.png"). */
+   at lagyan ng live / source links at image (hal. "images/one.png").
+   Sa phone, lalabas lang ang project kapag may image, live, o source na; kung wala pa, "No projects yet". */
 const PROJECTS = [
   { title: "Project One", status: "Coming soon", desc: "A front-end project built with HTML and CSS. The preview, description, and links will be added here.", tags: ["html", "css"], live: "", source: "", image: "" },
   { title: "Project Two", status: "Coming soon", desc: "A project built with React and JavaScript. The preview, description, and links will be added here.", tags: ["react", "js"], live: "", source: "", image: "" },
@@ -515,7 +516,8 @@ deck.addEventListener("keydown", (e) => {
 
 /* ---------- Certificates & awards: edit this list ----------
    Ilagay ang picture sa images/ folder (hal. "images/cert1.jpg"). type: "Certificate" o "Award".
-   Pwede kang magdagdag o magbawas ng items, kusang aayos ang pagka-fan ng cards. */
+   Pwede kang magdagdag o magbawas ng items, kusang aayos ang pagka-fan ng cards.
+   Sa phone, lalabas lang ang item kapag may image o link na; kung wala pa, "No awards yet". */
 const CERTS = [
   { title: "Certificate Title One", type: "Certificate", issuer: "Issuer name", date: "2026", desc: "What this certificate is for. Add a short description here.", image: "", link: "" },
   { title: "Award Title", type: "Award", issuer: "Issuer name", date: "2026", desc: "What this award was given for. Add a short description here.", image: "", link: "" },
