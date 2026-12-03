@@ -1055,6 +1055,7 @@
     white-space: nowrap;
     color: var(--mid);
   }
+  #m .page .pv.img { height: auto; aspect-ratio: 5 / 2; }
   #m .page .pv {
     height: 220px;
   }
