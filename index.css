@@ -729,3 +729,13 @@ html.intro :where(main, header, footer) * { animation-play-state: paused !import
 
 .dc-vis:has(img) { border-style: solid; overflow: hidden; }
 .v-vis:has(img) { border-style: solid; }
+
+/* Project collection: keep every project visible and keyboard accessible. */
+.project-deck { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; height: auto; max-width: 640px; cursor: default; }
+.project-deck .dcard { position: relative; inset: auto; width: 100%; height: auto; min-width: 0; margin: 0; padding: 14px; transform: none !important; transition: border-color .2s ease, box-shadow .2s ease; }
+.project-deck.in .dcard { animation: none; }
+.project-deck .dcard:hover, .project-deck .dcard:focus-visible { border-color: var(--mid); box-shadow: 0 12px 28px -18px rgba(0,0,0,.4); }
+.project-deck .dc-vis { height: auto; aspect-ratio: 16 / 10; overflow: hidden; }
+.project-deck .dc-vis img { width: 100%; height: 100%; object-fit: cover; }
+.project-deck .dc-tags { margin-top: 12px; }
+.project-deck .tray { position: static; grid-column: 1 / -1; height: auto; padding: 16px 20px; border-radius: 18px; }
